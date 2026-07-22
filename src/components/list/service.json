@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_list_services",
+  "info": {
+    "displayName": "Service",
+    "icon": "bed",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "enumeration",
+      "enum": [
+        "information",
+        "entrance services",
+        "drinking water",
+        "observation point",
+        "toilet",
+        "first aid",
+        "fire hydrant",
+        "telephone",
+        "parking"
+      ]
+    }
+  }
+}

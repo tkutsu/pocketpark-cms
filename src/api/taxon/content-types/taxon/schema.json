@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "taxons",
+  "info": {
+    "singularName": "taxon",
+    "pluralName": "taxons",
+    "displayName": "taxon",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "species": {
+      "type": "string"
+    },
+    "observations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::observation.observation",
+      "mappedBy": "taxon"
+    },
+    "metadata": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::metadatum.metadatum",
+      "inversedBy": "taxons"
+    },
+    "urls": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.list"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "meta_values": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.meta-values"
+    },
+    "processes": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::process.process",
+      "inversedBy": "taxons"
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": [
+        "animals",
+        "plants"
+      ]
+    }
+  }
+}

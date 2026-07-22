@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_list_geodata",
+  "info": {
+    "displayName": "geodata",
+    "icon": "map-marker-alt",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "latitude": {
+      "type": "float",
+      "max": 90,
+      "min": -90,
+      "required": true
+    },
+    "longitude": {
+      "type": "float",
+      "max": 180,
+      "min": -180,
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    }
+  }
+}

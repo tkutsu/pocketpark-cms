@@ -1,0 +1,27 @@
+{
+  "name": "pocketpark-cms",
+  "private": true,
+  "version": "1.1.0",
+  "description": "pocketpark strapi cms",
+  "license": "MIT",
+  "optOutTelemetry": true,
+  "scripts": {
+    "dev": "strapi develop",
+    "start": "strapi start",
+    "build": "strapi build",
+    "strapi": "strapi",
+    "pm2": "pm2 start ecosystem.config.js"
+  },
+  "devDependencies": {},
+  "dependencies": {
+    "@strapi/plugin-graphql": "4.1.7",
+    "@strapi/plugin-i18n": "4.1.7",
+    "@strapi/plugin-users-permissions": "4.1.7",
+    "@strapi/strapi": "4.1.7",
+    "mysql": "2.18.1"
+  },
+  "engines": {
+    "node": ">=12.x.x <=16.x.x",
+    "npm": ">=6.0.0"
+  }
+}

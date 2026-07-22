@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "trips",
+  "info": {
+    "singularName": "trip",
+    "pluralName": "trips",
+    "displayName": "trip",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "observations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::observation.observation",
+      "inversedBy": "trips"
+    },
+    "description": {
+      "type": "text"
+    },
+    "comments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comment.comment",
+      "mappedBy": "trip"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "fav_users": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "fav_trips"
+    },
+    "creator": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "trips"
+    },
+    "path": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.geodata"
+    },
+    "image": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false
+    },
+    "commentaries": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::commentary.commentary",
+      "mappedBy": "trip"
+    }
+  }
+}

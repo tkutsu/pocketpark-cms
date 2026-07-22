@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "processes",
+  "info": {
+    "singularName": "process",
+    "pluralName": "processes",
+    "displayName": "process",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "urls": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.list"
+    },
+    "places": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::place.place",
+      "mappedBy": "processes"
+    },
+    "taxons": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::taxon.taxon",
+      "mappedBy": "processes"
+    }
+  }
+}

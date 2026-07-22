@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_list_lists",
+  "info": {
+    "displayName": "list",
+    "icon": "align-justify"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string"
+    }
+  }
+}

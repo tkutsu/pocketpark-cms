@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "commentaries",
+  "info": {
+    "singularName": "commentary",
+    "pluralName": "commentaries",
+    "displayName": "commentary",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "creator": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "commentaries"
+    },
+    "trip": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::trip.trip",
+      "inversedBy": "commentaries"
+    },
+    "comments": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.geodata"
+    }
+  }
+}

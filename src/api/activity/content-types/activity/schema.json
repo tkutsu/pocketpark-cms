@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "activities",
+  "info": {
+    "singularName": "activity",
+    "pluralName": "activities",
+    "displayName": "activity",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "age_min": {
+      "type": "integer"
+    },
+    "age_max": {
+      "type": "integer"
+    },
+    "players_min": {
+      "type": "integer"
+    },
+    "players_max": {
+      "type": "integer"
+    },
+    "month_min": {
+      "type": "integer"
+    },
+    "month_max": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "text"
+    },
+    "comments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comment.comment",
+      "mappedBy": "activity"
+    },
+    "materials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.list"
+    },
+    "tags": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.list"
+    },
+    "position": {
+      "type": "component",
+      "repeatable": false,
+      "component": "list.geodata"
+    },
+    "fav_users": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "fav_activities"
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.list"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "metadata",
+  "info": {
+    "singularName": "metadatum",
+    "pluralName": "metadata",
+    "displayName": "metadata",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "datatype": {
+      "type": "enumeration",
+      "enum": [
+        "text",
+        "number",
+        "yesno",
+        "list"
+      ]
+    },
+    "list_values": {
+      "type": "component",
+      "repeatable": true,
+      "component": "list.list"
+    },
+    "description": {
+      "type": "text"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "taxons": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::taxon.taxon",
+      "mappedBy": "metadata"
+    }
+  }
+}

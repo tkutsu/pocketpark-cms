@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_list_meta_values",
+  "info": {
+    "displayName": "meta_value",
+    "icon": "address-card",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "string"
+    },
+    "metadatum": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::metadatum.metadatum"
+    }
+  }
+}
