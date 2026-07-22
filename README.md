@@ -1,25 +1,25 @@
-# PocketPark — CMS
+# PocketPark CMS
 
-Content service of **PocketPark**, a real-time geospatial platform for park navigation and environmental education (MSc thesis, Technical University of Crete). Live platform: **[pocketpark.themi.dev](https://pocketpark.themi.dev)**.
+Content service of PocketPark, a real-time geospatial platform for park navigation and environmental education (MSc thesis, Technical University of Crete). Live platform: **[pocketpark.themi.dev](https://pocketpark.themi.dev)**.
 
-Strapi + MariaDB, exposing REST and GraphQL APIs consumed by the [frontend app](https://github.com/tkutsu/pocketpark-app).
+It's a Strapi + MariaDB backend exposing REST and GraphQL APIs that the [frontend app](https://github.com/tkutsu/pocketpark-app) consumes.
 
 ## Content model
 
-Parks → places → activities, plus taxa, observations, teams, comments/commentaries, processes, and metadata — modeled as Strapi content types under `src/api/`. Includes a small extension to `users-permissions` adding a safe `PUT /users/me` (users may update only themselves).
+Parks contain places, which contain activities. On top of that there are taxa, observations, teams, comments and commentaries, processes, and metadata, all modeled as Strapi content types under `src/api/`. There's also a small extension to `users-permissions` that adds a safe `PUT /users/me` so a user can update only their own record.
 
 ## Architecture
 
-Part of a three-service system:
+One of three services:
 
-- [**pocketpark-app**](https://github.com/tkutsu/pocketpark-app) — Next.js + Leaflet frontend
-- **pocketpark-cms** (this repo) — Strapi + MariaDB content service
-- [**pocketpark-realtime**](https://github.com/tkutsu/pocketpark-realtime) — Socket.io + Redis live-geolocation service
+- [pocketpark-app](https://github.com/tkutsu/pocketpark-app): Next.js + Leaflet frontend
+- pocketpark-cms (this repo): Strapi + MariaDB content service
+- [pocketpark-realtime](https://github.com/tkutsu/pocketpark-realtime): Socket.io + Redis live-geolocation service
 
 ## Stack
 
-Strapi · Node.js · MariaDB · GraphQL · pm2 + nginx on a self-managed VPS
+Strapi, Node.js, MariaDB, GraphQL. Runs on pm2 + nginx on a self-managed VPS.
 
 ## About this repo
 
-Public mirror of the private development repository (2021–2024). All credentials/keys come from environment variables (`config/*.js`); nothing sensitive ships in the repo.
+Public mirror of the private development repo (2021–2024). Credentials and keys come from environment variables (`config/*.js`); nothing sensitive is committed.
