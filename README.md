@@ -1,25 +1,35 @@
 # PocketPark CMS
 
-Content service of PocketPark, a real-time geospatial platform for park navigation and environmental education (MSc thesis, Technical University of Crete). Live platform: **[pocketpark.themi.dev](https://pocketpark.themi.dev)**.
+The content backend of PocketPark, a map app for finding your way around parks
+and learning about what lives in them. I built it for my MSc thesis at the
+Technical University of Crete, and it's live at
+[pocketpark.themi.dev](https://pocketpark.themi.dev).
 
-It's a Strapi + MariaDB backend exposing REST and GraphQL APIs that the [frontend app](https://github.com/tkutsu/pocketpark-app) consumes.
+It's Strapi on MariaDB, with REST and GraphQL APIs that the
+[frontend](https://github.com/tkutsu/pocketpark-app) reads from.
 
-## Content model
+## What's in it
 
-Parks contain places, which contain activities. On top of that there are taxa, observations, teams, comments and commentaries, processes, and metadata, all modeled as Strapi content types under `src/api/`. There's also a small extension to `users-permissions` that adds a safe `PUT /users/me` so a user can update only their own record.
+Parks contain places, and places contain activities. Around those sit taxa,
+observations, teams, comments and commentaries, processes and metadata, each a
+Strapi content type under `src/api/`. There's also a small extension to
+`users-permissions` that adds `PUT /users/me`, so people can edit their own
+account and nobody else's.
 
-## Architecture
+## The other services
 
-One of three services:
-
-- [pocketpark-app](https://github.com/tkutsu/pocketpark-app): Next.js + Leaflet frontend
-- pocketpark-cms (this repo): Strapi + MariaDB content service
-- [pocketpark-realtime](https://github.com/tkutsu/pocketpark-realtime): Socket.io + Redis live-geolocation service
+- [pocketpark-app](https://github.com/tkutsu/pocketpark-app) is the Next.js and
+  Leaflet frontend.
+- [pocketpark-realtime](https://github.com/tkutsu/pocketpark-realtime) is the
+  Socket.io and Redis service for live positions.
 
 ## Stack
 
-Strapi, Node.js, MariaDB, GraphQL. Runs on pm2 + nginx on a self-managed VPS.
+Strapi, Node.js, MariaDB and GraphQL, running under pm2 behind nginx on a VPS I
+look after myself.
 
 ## About this repo
 
-Public mirror of the private development repo (2021–2024). Credentials and keys come from environment variables (`config/*.js`); nothing sensitive is committed.
+It's a public copy of the private repo I worked in from 2021 to 2024.
+Credentials and keys come from environment variables (see `config/*.js`), so
+there's nothing secret in here.
